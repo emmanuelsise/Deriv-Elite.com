@@ -1,0 +1,134 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Deriv - Accueil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #ff444f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #000; color: white; overflow-x: hidden; }
+
+        /* HEADER */
+        header {
+            position: fixed; top: 0; width: 100%; height: 65px;
+            background: #ffffff; display: flex; justify-content: space-between;
+            align-items: center; padding: 0 20px; z-index: 1000;
+        }
+        .logo-d { color: var(--primary); font-size: 26px; font-weight: 900; letter-spacing: -1.5px; text-decoration: none; }
+        .header-right { display: flex; align-items: center; gap: 15px; }
+        
+        /* Bouton Login (Appel vers login.html) */
+        .btn-connex { 
+            border: 1px solid #333; color: #333; padding: 8px 18px; 
+            border-radius: 20px; font-weight: bold; text-decoration: none; font-size: 14px; 
+        }
+
+        /* Sélecteur de langue */
+        .lang-btn {
+            background: none; border: none; color: #333; font-size: 18px; cursor: pointer;
+            display: flex; align-items: center; gap: 5px; font-weight: bold;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative; height: 100vh; width: 100%;
+            background: radial-gradient(circle at 70% 30%, #3d0a0c 0%, #000000 70%);
+            display: flex; flex-direction: column; justify-content: center; padding: 0 25px;
+        }
+
+        .hero-content { position: relative; z-index: 10; margin-top: 40px; }
+        .hero-content h4 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+        .hero-content h1 { font-size: 48px; line-height: 1.1; font-weight: 800; margin-bottom: 25px; }
+        .hero-content p { font-size: 15px; line-height: 1.5; opacity: 0.8; margin-bottom: 35px; }
+
+        .btn-open {
+            background-color: var(--primary); color: white; padding: 18px;
+            width: 100%; border-radius: 25px; text-align: center;
+            text-decoration: none; font-weight: bold; font-size: 16px;
+            display: block; border: none;
+        }
+
+        .trust-bar {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: #0e121b; padding: 15px 20px;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+        .stars { color: #00b67a; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo-d">deriv</a>
+        <div class="header-right">
+            <button class="lang-btn" onclick="toggleLanguage()">
+                <i class="fas fa-globe"></i> <span id="currentLang">FR</span>
+            </button>
+              <a href="login.html" class="btn-connex">Se connecter</a>
+
+<a href="login.html" class="btn-open">Ouvrir un compte</a>
+
+
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h4 data-key="tradingFor">Échanger pour</h4>
+            <h1 data-key="heroTitle">N'importe<br>qui,<br>n'importe où<br>, n'importe<br>quand</h1>
+            <p data-key="heroDesc">La plus vaste gamme de produits, de marchés et de plateformes, avec un service client disponible 24h/24 et 7j/7.</p>
+            <a href="login.html" class="btn-open" data-key="openAccount">Ouvrir un compte</a>
+        </div>
+
+        <div class="trust-bar">
+            <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <div style="font-weight: bold;"><i class="fas fa-star" style="color: #00b67a;"></i> Trustpilot</div>
+        </div>
+    </section>
+
+    <script>
+        // Dictionnaire des traductions
+        const translations = {
+            fr: {
+                login: "Se connecter",
+                tradingFor: "Échanger pour",
+                heroTitle: "N'importe<br>qui,<br>n'importe où<br>, n'importe<br>quand",
+                heroDesc: "La plus vaste gamme de produits, de marchés et de plateformes, avec un service client disponible 24h/24 et 7j/7.",
+                openAccount: "Ouvrir un compte"
+            },
+            en: {
+                login: "Log in",
+                tradingFor: "Trading for",
+                heroTitle: "Anyone,<br>Anywhere,<br>Anytime",
+                heroDesc: "The widest range of products, markets and platforms, with 24/7 customer support.",
+                openAccount: "Open account"
+            }
+        };
+
+        let currentLang = 'fr';
+
+        function toggleLanguage() {
+            // Changer la langue
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            
+            // Mettre à jour le texte du bouton de langue
+            document.getElementById('currentLang').innerText = currentLang.toUpperCase();
+
+            // Parcourir tous les éléments avec une "data-key" et changer leur texte
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                el.innerHTML = translations[currentLang][key];
+            });
+        }
+    </script>
+
+</body>
+</html>

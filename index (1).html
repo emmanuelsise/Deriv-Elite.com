@@ -1,0 +1,242 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Deriv Elite | Certification & Financement Institutionnel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deriv-red: #ff444f;
+            --deriv-black: #0e0e0e;
+            --deriv-bg: #ffffff;
+            --deriv-gray: #f2f3f4;
+            --text-main: #333333;
+            --fluo-gradient: linear-gradient(90deg, #ff444f, #ff8c00, #ff444f);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'IBM Plex Sans', sans-serif; }
+        body { background-color: var(--deriv-bg); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- EFFETS TEXTE FLUO --- */
+        .fluo-text {
+            background: var(--fluo-gradient);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fluo-move 3s linear infinite;
+            font-weight: 700;
+        }
+        @keyframes fluo-move { to { background-position: 200% center; } }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; top: 0; width: 100%; height: 72px; z-index: 1000;
+            background: var(--deriv-black); display: flex; justify-content: space-between;
+            align-items: center; padding: 0 8%; border-bottom: 1px solid #333;
+        }
+        .logo-box { display: flex; align-items: center; gap: 10px; }
+        .logo-deriv-img { width: 32px; height: 32px; background: var(--deriv-red); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+        .logo-text { color: white; font-weight: 700; font-size: 1.4rem; letter-spacing: -1px; }
+        .nav-balance { background: rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 50px; color: white; font-size: 0.85rem; }
+        .nav-balance span { color: var(--deriv-red); font-weight: 700; }
+
+        /* --- LAYOUT PAGES --- */
+        .page { display: none; min-height: 100vh; padding-top: 100px; flex-direction: column; align-items: center; opacity: 0; transition: 0.4s; }
+        .active-page { display: flex; opacity: 1; }
+
+        /* --- ACCUEIL --- */
+        .hero-bg-black { background: var(--deriv-black); width: 100%; padding: 80px 0; margin-top: -100px; text-align: center; }
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin-bottom: 15px; color: #fff; }
+        .hero p { color: #999; max-width: 600px; margin: 0 auto 30px; padding: 0 20px; }
+
+        /* --- QUIZ CONTAINER --- */
+        .quiz-container {
+            width: 90%; max-width: 700px; background: #fff; border-radius: 20px;
+            padding: 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border-top: 6px solid var(--deriv-red);
+        }
+        .security-badge {
+            display: flex; align-items: center; justify-content: space-between;
+            background: var(--deriv-gray); padding: 12px 20px; border-radius: 50px;
+            font-size: 0.75rem; margin-bottom: 30px; font-weight: 600;
+        }
+
+        .option-btn {
+            width: 100%; padding: 18px; margin-bottom: 12px; border: 1px solid #d6dadb;
+            border-radius: 10px; background: white; cursor: pointer; text-align: left;
+            font-size: 1rem; transition: 0.2s; display: flex; align-items: center; gap: 15px;
+        }
+        .option-btn:hover { border-color: var(--deriv-red); background: #fff5f5; }
+        .option-letter { background: #f2f3f4; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--deriv-red); font-weight: 700; }
+
+        /* --- RETRAIT (CASHIER) --- */
+        .cashier-box { width: 90%; max-width: 500px; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+        .cashier-header { background: #f9f9f9; padding: 25px; border-bottom: 1px solid #eee; text-align: center; }
+        .cashier-body { padding: 40px; text-align: center; }
+        .amount-display { font-size: 3.5rem; font-weight: 800; margin: 20px 0; color: var(--deriv-black); }
+
+        .btn-deriv {
+            background: var(--deriv-red); color: white; border: none; padding: 16px 40px;
+            border-radius: 50px; font-weight: 700; cursor: pointer; font-size: 1.1rem; transition: 0.3s;
+        }
+        .btn-deriv:hover { transform: scale(1.05); background: #ff111b; }
+
+        /* --- PRÉSENTATION DU PROJET (BAS DE PAGE) --- */
+        .info-section { background: #0e0e0e; color: #fff; width: 100%; padding: 80px 10%; margin-top: 50px; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 40px; }
+        .info-card { background: #151717; padding: 30px; border-radius: 12px; border-left: 4px solid var(--deriv-red); }
+        .info-card i { font-size: 2.5rem; color: var(--deriv-red); margin-bottom: 20px; }
+        .info-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+
+        .market-img { width: 100%; border-radius: 12px; margin: 20px 0; border: 1px solid #333; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-box">
+        <div class="logo-deriv-img"><i class="fas fa-chevron-right" style="color:white; font-size: 12px;"></i></div>
+        <div class="logo-text">DERIV</div>
+    </div>
+    <div class="nav-balance">Capital Alloué: <span id="navBalance">0.00 USD</span></div>
+</nav>
+
+<div id="homePage" class="page active-page">
+    <div class="hero-bg-black">
+        <div class="hero">
+            <h1>Libérez votre potentiel,<br><span class="fluo-text">nous fournissons le capital.</span></h1>
+            <p>Le projet Deriv Elite alloue des fonds de trading institutionnels (jusqu'à $50k) aux talents certifiés, en partenariat avec le secteur bancaire global.</p>
+            <button class="btn-deriv" onclick="startQuiz()">Lancer l'Examen de Certification</button>
+        </div>
+    </div>
+
+    <div class="info-section">
+        <h2 style="font-size: 2.5rem; text-align: center;">Le Projet <span class="fluo-text">Deriv Elite</span></h2>
+        <p style="text-align: center; color: #888; max-width: 800px; margin: 10px auto;">Une alliance entre la technologie de trading Deriv et les fonds de réserve bancaires.</p>
+        
+        <div class="info-grid">
+            <div class="info-card">
+                <i class="fas fa-university"></i>
+                <h3>Alliance Bancaire</h3>
+                <p>Le projet Elite utilise des liquidités garanties par les institutions bancaires pour financer les traders sans capital de départ. Vous tradez l'argent de la banque, pas le vôtre.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Mouvements de Marché</h3>
+                <img src="https://images.unsplash.com/photo-1611974717482-58317f93538a?auto=format&fit=crop&w=500" class="market-img" alt="Market Graph">
+                <p>Exécutez vos ordres avec une latence nulle. Le système Elite capture les micros-mouvements avec une précision institutionnelle.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Avantages Elite</h3>
+                <ul style="list-style: none; padding-top: 10px;">
+                    <li><i class="fas fa-check" style="color:var(--deriv-red)"></i> Partage de profits à 80%</li>
+                    <li><i class="fas fa-check" style="color:var(--deriv-red)"></i> Zéro risque de perte personnelle</li>
+                    <li><i class="fas fa-check" style="color:var(--deriv-red)"></i> Retraits prioritaires certifiés</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="examPage" class="page">
+    <div class="quiz-container">
+        <div class="security-badge">
+            <span><i class="fas fa-lock" style="color:#2ecc71"></i> SÉCURITÉ KYC ACTIVE</span>
+            <span style="color:var(--deriv-red)" id="qStep">STEP 01/20</span>
+        </div>
+        <h2 id="qText" style="margin-bottom: 25px; font-weight: 600; color: #1a2c3e;">Chargement...</h2>
+        <div id="optionsContainer"></div>
+    </div>
+</div>
+
+<div id="withdrawPage" class="page" style="background: #f4f4f4;">
+    <div class="cashier-box">
+        <div class="cashier-header">
+            <img src="https://deriv.com/static/767931c80c05937f374718873f136e05/deriv-logo-red.svg" alt="Deriv" width="110">
+            <p style="font-weight: 700; margin-top: 10px;">VÉRIFICATION COMPLÉTÉE</p>
+        </div>
+        <div class="cashier-body">
+            <i class="fas fa-check-circle" style="color: #2ecc71; font-size: 4rem;"></i>
+            <h2 style="margin-top: 20px;">Certification Approuvée</h2>
+            <div class="amount-display" id="finalAmount">0.00 USD</div>
+            <p style="color: #666; margin-bottom: 20px;">Ce montant a été transféré sur votre portefeuille institutionnel Elite.</p>
+            <button class="btn-deriv" style="width: 100%;" onclick="window.location.href='securite.html'">
+    Récupérer mes fonds
+</button>
+
+             
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "Que signifie 'Bull Market' ?", a: ["Marché à la hausse", "Marché à la baisse", "Marché stable", "Marché fermé"], c: 0 },
+        { q: "Quel outil limite vos pertes automatiquement ?", a: ["Stop Loss", "Take Profit", "Leverage", "Margin Call"], c: 0 },
+        { q: "Les indices synthétiques sur Deriv sont disponibles :", a: ["24h/24, 7j/7", "Du lundi au vendredi", "Seulement le week-end", "Aux heures de bureau"], c: 0 },
+        { q: "Qu'est-ce que le 'Spread' ?", a: ["Différence entre prix d'achat et de vente", "Le profit net", "La taxe gouvernementale", "Le levier"], c: 0 },
+        { q: "Un 'Trader' qui vend une paire espérant une baisse fait du :", a: ["Shorting", "Longing", "Scalping", "Hedging"], c: 0 },
+        { q: "Le 'Multiplier' sur Deriv permet de :", a: ["Multiplier les gains et limiter le risque", "Doubler son dépôt gratuitement", "Trader sans internet", "Supprimer le spread"], c: 0 },
+        { q: "Quelle plateforme Deriv utilise le système MT5 ?", a: ["DMT5", "DTrader", "SmartTrader", "Deriv GO"], c: 0 },
+        { q: "Le RSI est un indicateur de :", a: ["Momentum (Surachat/Survente)", "Direction du vent", "Volume de retrait", "Nom du broker"], c: 0 },
+        { q: "Que signifie KYC ?", a: ["Know Your Customer", "Keep Your Capital", "Key Yield Contract", "Kill Your Commission"], c: 0 },
+        { q: "Une bougie japonaise rouge indique généralement :", a: ["Une baisse des prix", "Une hausse des prix", "Une pause du marché", "Un profit"], c: 0 },
+        { q: "Le 'Scalping' est une stratégie de :", a: ["Très court terme", "Long terme", "Investissement passif", "Épargne"], c: 0 },
+        { q: "Avantage des indices de volatilité ?", a: ["Non affectés par l'actualité réelle", "Garantis sans perte", "Gérés par les banques centrales", "Fixes"], c: 0 },
+        { q: "L'effet de levier (leverage) sert à :", a: ["Augmenter sa capacité d'exposition", "Réduire les taxes", "Retirer plus vite", "Sécuriser le compte"], c: 0 },
+        { q: "Que se passe-t-il si votre marge est insuffisante ?", a: ["Margin Call", "Bonus gratuit", "Le trade dure éternellement", "Rien"], c: 0 },
+        { q: "Le 'Take Profit' sert à :", a: ["Sécuriser ses gains automatiquement", "Stopper une perte", "Ouvrir un trade", "Retirer l'argent"], c: 0 },
+        { q: "Une tendance 'Bearish' signifie :", a: ["Le marché descend", "Le marché monte", "Le marché est latéral", "Le marché explose"], c: 0 },
+        { q: "Sur Deriv, 'Deriv Bot' permet de :", a: ["Automatiser ses stratégies", "Parler au support", "Calculer ses impôts", "Copier"], c: 0 },
+        { q: "Le 'Lot size' définit :", a: ["La taille de la position", "La durée", "L'actif", "Le profit max"], c: 0 },
+        { q: "L'analyse 'Technique' se base sur :", a: ["L'étude des graphiques", "Les nouvelles", "L'intuition", "Les rumeurs"], c: 0 },
+        { q: "Organe de régulation cité par Deriv ?", a: ["MFSA", "FIFA", "UNESCO", "NASA"], c: 0 }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function startQuiz() { showPage('examPage'); loadQuestion(); }
+
+    function loadQuestion() {
+        const q = questions[current];
+        document.getElementById('qStep').innerText = `STEP ${(current + 1).toString().padStart(2, '0')}/20`;
+        document.getElementById('qText').innerText = q.q;
+
+        const options = q.a.map((t, i) => ({ t, isC: i === q.c }));
+        options.sort(() => Math.random() - 0.5);
+
+        const container = document.getElementById('optionsContainer');
+        container.innerHTML = '';
+        options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + idx)}</span><span>${opt.t}</span>`;
+            btn.onclick = () => handleAnswer(opt.isC);
+            container.appendChild(btn);
+        });
+    }
+
+    function handleAnswer(isCorrect) {
+        if (isCorrect) { score++; updateBalance(); }
+        current++;
+        if (current < questions.length) loadQuestion();
+        else showPage('withdrawPage');
+    }
+
+    function updateBalance() {
+        const total = (score * 2.5).toFixed(2);
+        document.getElementById('navBalance').innerText = `${total} USD`;
+        document.getElementById('finalAmount').innerText = `${total} USD`;
+    }
+
+    function showPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+        document.getElementById(id).classList.add('active-page');
+        window.scrollTo(0,0);
+    }
+</script>
+</body>
+</html>
